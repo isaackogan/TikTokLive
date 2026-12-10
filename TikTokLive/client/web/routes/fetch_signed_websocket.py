@@ -61,7 +61,7 @@ class FetchSignedWebSocketRoute(ClientRoute):
         session_id = session_id or self._web.cookies.get('sessionid')
         tt_target_idc = tt_target_idc or self._web.cookies.get('tt-target-idc')
 
-        if check_authenticated_session(session_id, tt_target_idc, session_required=False):
+        if check_authenticated_session(session_id, tt_target_idc, session_required=False, sign_api_url=self._web.signer.sign_api_url):
             self._logger.warning("Sending session ID to sign server for WebSocket connection. This is a risky operation.")
 
         if platform == WebcastPlatform.MOBILE and not session_id:
