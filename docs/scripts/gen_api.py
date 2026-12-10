@@ -50,7 +50,7 @@ _collection = griffe.ModulesCollection()
 
 def package_version() -> str:
     """Version stamped in ``TikTokLive/__version__.py``."""
-    text = (REPO_ROOT / API_PACKAGE / "__version__.py").read_text()
+    text = (REPO_ROOT / API_PACKAGE / "__version__.py").read_text(encoding="utf-8")
     match = re.search(r'^PACKAGE_VERSION(?:\s*:\s*str)?\s*=\s*"([^"]+)"', text, re.MULTILINE)
     if match is None:
         raise RuntimeError("PACKAGE_VERSION not found in TikTokLive/__version__.py")
@@ -75,7 +75,7 @@ def load_module(name: str) -> griffe.Module:
 
 def reexported_modules() -> set[str]:
     """Absolute modules star-imported by ``TikTokLive/proto/__init__.py``."""
-    text = (REPO_ROOT / API_PACKAGE / "proto" / "__init__.py").read_text()
+    text = (REPO_ROOT / API_PACKAGE / "proto" / "__init__.py").read_text(encoding="utf-8")
     return set(re.findall(r"^from\s+([A-Za-z]\S*)\s+import\s+\*", text, re.MULTILINE))
 
 
@@ -672,7 +672,7 @@ def _write(out_dir: Path, relative: str, markdown: str) -> Path:
     if path.exists() or twin.exists():
         raise FileExistsError(f"{path} would publish the same URL as an existing page")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(markdown)
+    path.write_text(markdown, encoding="utf-8")
     return path
 
 
