@@ -1,14 +1,21 @@
 import os
 from typing import Optional
+from urllib.parse import urlparse
 
 from TikTokLive.client.errors import AuthenticatedWebSocketConnectionError
 from TikTokLive.client.web.web_settings import WebDefaults
 
 
-def check_authenticated_session(session_id: Optional[str], tt_target_idc: Optional[str], session_required: bool) -> bool:
+def check_authenticated_session(
+        session_id: Optional[str],
+        tt_target_idc: Optional[str],
+        session_required: bool,
+        sign_api_url: Optional[str] = None
+) -> bool:
     """
     Check if the session ID is set and if the target IDC is set when using a session ID.
 
+    :param sign_api_url: The sign server the session would be sent to. Defaults to `WebDefaults.tiktok_sign_url`.
     :return: True if the session ID is set and the target IDC is set, False otherwise.
 
     """
@@ -42,9 +49,12 @@ def check_authenticated_session(session_id: Optional[str], tt_target_idc: Option
             "By doing so, you acknowledge the risks and agree to take responsibility for any consequences."
         )
 
-    if os.getenv('WHITELIST_AUTHENTICATED_SESSION_ID_HOST', '') != WebDefaults.tiktok_sign_url.split("://")[1]:
+    # Compare with the host the session will actually be sent to (e.g. a SIGN_API_URL override)
+    sign_host: str = urlparse(sign_api_url or WebDefaults.tiktok_sign_url).netloc
+
+    if os.getenv('WHITELIST_AUTHENTICATED_SESSION_ID_HOST', '') != sign_host:
         raise AuthenticatedWebSocketConnectionError(
-            f"The host '{os.getenv('WHITELIST_AUTHENTICATED_SESSION_ID_HOST')}' you set in 'WHITELIST_AUTHENTICATED_SESSION_ID_HOST' does not match the host '{WebDefaults.tiktok_sign_url.split('://')[1]}' of the Sign Server. "
+            f"The host '{os.getenv('WHITELIST_AUTHENTICATED_SESSION_ID_HOST')}' you set in 'WHITELIST_AUTHENTICATED_SESSION_ID_HOST' does not match the host '{sign_host}' of the Sign Server. "
             f"Please set the correct host in 'WHITELIST_AUTHENTICATED_SESSION_ID_HOST' to authorize the Sign Server."
         )
 

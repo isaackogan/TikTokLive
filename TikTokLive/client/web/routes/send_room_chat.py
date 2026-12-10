@@ -20,7 +20,7 @@ class SendRoomChatRoute(ClientRoute):
         # Check sid
         session_id = session_id or self._web.cookies.get('sessionid')
         tt_target_idc = tt_target_idc or self._web.cookies.get('tt-target-idc')
-        check_authenticated_session(session_id, tt_target_idc, session_required=True)
+        check_authenticated_session(session_id, tt_target_idc, session_required=True, sign_api_url=self._web.signer.sign_api_url)
 
         # Check room_id
         room_id = room_id or self._web.params.get('room_id')

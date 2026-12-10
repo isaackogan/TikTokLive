@@ -65,7 +65,7 @@ The WebSocket handshake also sends the whole cookie jar, session included, to Ti
 
 ## Host allowlist
 
-Before any of those requests, the client checks `WHITELIST_AUTHENTICATED_SESSION_ID_HOST`. It must be set and equal to the part of `WebDefaults.tiktok_sign_url` after `://`, `api.eulerstream.com` by default. Otherwise the request raises `AuthenticatedWebSocketConnectionError` and nothing is sent.
+Before any of those requests, the client checks `WHITELIST_AUTHENTICATED_SESSION_ID_HOST`. It must be set and equal to the host of the sign server the client uses (`sign_api_base`, `SIGN_API_URL` or `WebDefaults.tiktok_sign_url`), `api.eulerstream.com` by default. Otherwise the request raises `AuthenticatedWebSocketConnectionError` and nothing is sent.
 
 ```sh
 export WHITELIST_AUTHENTICATED_SESSION_ID_HOST="api.eulerstream.com"
