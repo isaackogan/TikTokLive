@@ -58,7 +58,7 @@ The route logs the start and the stop, with the duration, at `INFO`. Starting a 
 
 ## Record for a fixed time
 
-`record_for` is a length in seconds that the route passes to FFmpeg as `-t`, so FFmpeg exits by itself when the time is up; a value of `0` or less records until `stop()`. In this release the route does not notice that exit: `is_recording` stays `True` after a `record_for` recording completes, and the `stop()` that `disconnect()` then calls raises `ProcessLookupError`. Until that is fixed, time the recording yourself and call `stop()` before disconnecting. With `start()` the program can keep working while the recording runs:
+`record_for` is a length in seconds that the route passes to FFmpeg as `-t`, so FFmpeg exits by itself when the time is up; a value of `0` or less records until `stop()`. When FFmpeg exits, the route releases itself: `is_recording` becomes `False` and a new recording can start. You can also time the recording yourself and call `stop()`; with `start()` the program can keep working while the recording runs:
 
 ```python
 import asyncio
