@@ -102,7 +102,6 @@ These describe the checked-in code; recheck them against a newer release.
 - The default `VideoFetchQuality.LD` raises `KeyError` for rooms that publish only other renditions; a room seen while writing these pages offered only `hd` and an audio-only variant.
 - After a `record_for` recording ends on its own, `is_recording` stays `True` and `disconnect()` raises `ProcessLookupError`.
 - `WHITELIST_AUTHENTICATED_SESSION_ID_HOST` is compared with the host in `WebDefaults.tiktok_sign_url`, not with `SIGN_API_URL`. When you point a session-using client at another provider, set the field as well as the variable. See [environment variables](/configuration/environment/).
-- `fetch_gift_list(room_id=None)` accepts a `room_id` that the request does not use; the catalog returned is not room-specific. See [routes](/advanced/routes/).
 
 ## Report a reproducible issue
 
