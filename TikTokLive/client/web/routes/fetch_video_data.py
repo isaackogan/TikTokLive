@@ -196,7 +196,14 @@ class FetchVideoDataRoute(ClientRoute):
 
         # ``is_recording`` guarantees both _ffmpeg and its process are set.
         assert self._ffmpeg is not None and self._ffmpeg.process is not None
-        os.kill(self._ffmpeg.process.pid, signal.SIGTERM)
+        # FFmpeg may have exited by itself since the recording thread last ran;
+        # killing an exited process fails (ProcessLookupError on POSIX, PermissionError on Windows)
+        process = self._ffmpeg.process
+        if process.poll() is None:
+            try:
+                os.kill(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
 
         self._ffmpeg = None
         self._thread = None
@@ -214,13 +221,19 @@ class FetchVideoDataRoute(ClientRoute):
 
         # _threaded_recording is only spawned from __call__ after _ffmpeg is
         # constructed, so it's guaranteed to be set here.
-        assert self._ffmpeg is not None
+        ffmpeg: Optional[FFmpeg] = self._ffmpeg
+        assert ffmpeg is not None
         try:
-            self._ffmpeg.run()
+            ffmpeg.run()
         except FFRuntimeError as ex:
             if ex.exit_code and ex.exit_code != 255:
-                self._ffmpeg = None
                 raise
+        finally:
+            # FFmpeg has exited (record_for elapsed, the stream ended, or stop() was called),
+            # so release the route unless a new recording has already replaced this one.
+            if self._ffmpeg is ffmpeg:
+                self._ffmpeg = None
+                self._thread = None
 
         finish_time: int = int(datetime.utcnow().timestamp())
         record_time: int = finish_time - started_at
