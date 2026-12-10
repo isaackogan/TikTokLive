@@ -47,6 +47,45 @@ class VideoFetchQuality(enum.Enum):
     """Original definition (N/A, vbrate-N/A)"""
 
 
+class VideoQualityUnavailableError(TikTokLiveError, KeyError):
+    """
+    Thrown when a room publishes none of the `VideoFetchQuality` renditions (for example only audio)
+
+    """
+
+    def __str__(self) -> str:
+        # KeyError would otherwise wrap the message in quotes
+        return RuntimeError.__str__(self)
+
+
+def resolve_video_quality(renditions: dict, requested: VideoFetchQuality) -> VideoFetchQuality:
+    """
+    Pick the rendition to record: the requested one if the room publishes it, otherwise the
+    nearest published `VideoFetchQuality` (preferring the higher one on a tie)
+
+    :param renditions: The ``data`` dict of the room's stream data, keyed by rendition name
+    :param requested: The quality that was asked for
+    :return: The quality to record
+    :raises VideoQualityUnavailableError: If the room publishes none of the named qualities
+
+    """
+
+    if requested.value in renditions:
+        return requested
+
+    order: list[VideoFetchQuality] = list(VideoFetchQuality)
+    available: list[VideoFetchQuality] = [quality for quality in order if quality.value in renditions]
+
+    if not available:
+        raise VideoQualityUnavailableError(
+            f"The room publishes none of the VideoFetchQuality renditions (requested {requested.name}, "
+            f"available: {', '.join(sorted(renditions)) or 'none'})."
+        )
+
+    index: int = order.index(requested)
+    return min(available, key=lambda quality: (abs(order.index(quality) - index), -order.index(quality)))
+
+
 class DuplicateDownloadError(TikTokLiveError):
     """
     Thrown when attempting to start a duplicate download on a video you are already downloading
@@ -124,7 +163,7 @@ class FetchVideoDataRoute(ClientRoute):
         :param output_fp: The path to output the recording to
         :param room_info: Room information used to start the recording
         :param record_for: How long to record for (when <= 0, recording is infinite)
-        :param quality: A `VideoFetchQuality` enum value for one of the supported TikTok qualities
+        :param quality: A `VideoFetchQuality` enum value for one of the supported TikTok qualities; if the room does not publish it, the nearest published one is used
         :param record_format: A `VideoFetchFormat` enum value for one of the supported TikTok formats
         :param output_format: Any format supported by FFmpeg for video output (e.g. mp4)
         :param kwargs: Other kwargs to pass to FFmpeg
@@ -141,6 +180,12 @@ class FetchVideoDataRoute(ClientRoute):
 
         record_time: dict = {str(record_for): "-t"} if record_for and record_for > 0 else {}
         record_data: dict = json.loads(room_info['stream_url']['live_core_sdk_data']['pull_data']['stream_data'])
+        resolved_quality: VideoFetchQuality = resolve_video_quality(record_data['data'], quality)
+        if resolved_quality != quality:
+            self._logger.warning(
+                f"The room does not publish the \"{quality.name}\" rendition; recording \"{resolved_quality.name}\" instead."
+            )
+            quality = resolved_quality
         record_url_data: dict = record_data['data'][quality.value]['main']
         record_url: str = record_url_data.get(record_format.value) or record_url_data['flv']
 
