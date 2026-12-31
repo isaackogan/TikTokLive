@@ -26,16 +26,11 @@ Full documentation, guides, and the complete event reference are at [ttl.docs.is
 
 ## TikTok LIVE API for Production
 
-<table>
-<tr>
-    <td><br/><img width="180px" style="border-radius: 10px" alt="Euler Stream TikTok LIVE API logo" src="https://raw.githubusercontent.com/isaackogan/TikTokLive/master/.github/SquareLogo.png"><br/><br/></td>
-    <td>
-        <a href="https://www.eulerstream.com/">
-            <strong>Euler Stream</strong> offers a comprehensive TikTok LIVE API, WebSocket Server, CAPTCHA Solutions and much more!
-        </a>
-    </td>
-</tr>
-</table>
+<a href="https://www.eulerstream.com/">
+    <img width="100%" alt="Euler Stream TikTok LIVE WebSocket API for production scalability and stability" src="https://www.eulerstream.com/api/advert?l2=WebSocket+API&r=15&b=2&bc=404854&o=0.95"/>
+    <br/><br/>
+    <strong>Euler Stream</strong> offers a comprehensive TikTok LIVE API, WebSocket Server, CAPTCHA Solutions and much more!
+</a>
 
 ## Table of Contents
 
