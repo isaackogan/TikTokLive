@@ -52,13 +52,13 @@ class TikTokSigner:
                 prefix="",
                 auth_header_name="X-Api-Key",
                 headers=headers,
-                verify_ssl=False,
+                verify_ssl=True,
             )
         else:
             self._sdk_client = Client(
                 base_url=self._base_url,
                 headers=headers,
-                verify_ssl=False,
+                verify_ssl=True,
             )
 
     @property
