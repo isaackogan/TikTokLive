@@ -32,7 +32,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
       ],
       social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/isaackogan/TikTokLive' },
+        { icon: 'github', label: 'TikTok LIVE API for Python on GitHub', href: 'https://github.com/isaackogan/TikTokLive' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/uja6SajDxd' },
       ],
       editLink: { baseUrl: 'https://github.com/isaackogan/TikTokLive/edit/master/docs/' },
@@ -59,7 +59,7 @@ export default defineConfig({
             { label: 'Events', link: `${base}events/` },
             { label: 'API', link: `${base}api/` },
           ],
-          footerText: 'Unofficial project, not affiliated with TikTok or ByteDance Ltd. Signing by [Euler Stream](https://www.eulerstream.com/). Source on [GitHub](https://github.com/isaackogan/TikTokLive).',
+          footerText: 'Unofficial project, not affiliated with TikTok or ByteDance Ltd. Signing by [Euler Stream](https://www.eulerstream.com/). Source: [TikTok LIVE API for Python on GitHub](https://github.com/isaackogan/TikTokLive).',
         }),
         starlightLinksValidator(),
       ],

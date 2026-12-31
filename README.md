@@ -102,7 +102,7 @@ For more quickstart examples, including a TikTok live chat reader, gift tracker,
 
 The TikTokLive TikTok LIVE API is available in several alternate programming languages:
 
-- **Node.JS / JavaScript / TypeScript:** [TikTok-Live-Connector](https://github.com/zerodytrash/TikTok-Live-Connector)
+- **Node.JS / JavaScript / TypeScript:** TikTok-Live-Connector, the [TikTok LIVE API for Node.js](https://github.com/zerodytrash/TikTok-Live-Connector)
 - **Java:** [TikTok-Live-Java](https://github.com/jwdeveloper/TikTok-Live-Java)
 - **C# / Unity:** [TikTokLiveSharp](https://github.com/frankvHoof93/TikTokLiveSharp)
 - **Go:** [gotiktoklive](https://github.com/steampoweredtaco/gotiktoklive)
