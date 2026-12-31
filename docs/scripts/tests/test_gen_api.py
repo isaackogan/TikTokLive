@@ -31,8 +31,8 @@ def test_schema_covers_non_reexported_message(tmp_path, proto_module):
     paths = gen_api.render_schema(proto_module, gen_api.reexported_modules(), tmp_path)
     page = tmp_path / "webcast/model/gift/model/webcastgoalupdatemessage.md"
     assert page.exists()
-    assert "from TikTokLiveProto.v3.webcast.model.gift.model import WebcastGoalUpdateMessage" in page.read_text()
-    chat = (tmp_path / "webcast/model/message/webcastchatmessage.md").read_text()
+    assert "from TikTokLiveProto.v3.webcast.model.gift.model import WebcastGoalUpdateMessage" in page.read_text(encoding="utf-8")
+    chat = (tmp_path / "webcast/model/message/webcastchatmessage.md").read_text(encoding="utf-8")
     assert "from TikTokLive.proto import WebcastChatMessage" in chat
     assert len(paths) > 300
 
@@ -48,7 +48,7 @@ def test_render_api_excludes_private_and_proto(tmp_path, tiktoklive_module):
 
 def submodules_listed(page):
     """Names in the ``## Submodules`` list of a generated module page."""
-    section = page.read_text().split("## Submodules\n\n", 1)[1].split("\n\n", 1)[0]
+    section = page.read_text(encoding="utf-8").split("## Submodules\n\n", 1)[1].split("\n\n", 1)[0]
     return [line.split("`")[1] for line in section.splitlines()]
 
 
