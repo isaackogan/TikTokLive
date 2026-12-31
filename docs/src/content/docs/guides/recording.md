@@ -103,7 +103,7 @@ if __name__ == "__main__":
 | `UHD` | 720p, about 1 Mbit/s |
 | `ORIGIN` | The source as published |
 
-Rooms do not publish every rendition; one seen while writing this guide offered only `hd` and an audio-only variant that the enum does not name. Requesting a rendition the room lacks raises `KeyError` from `start`, including the default `LD`. The renditions are listed in `room_info`, so print them first and pick a `VideoFetchQuality` whose value appears:
+Rooms do not publish every rendition; one seen while writing this guide offered only `hd` and an audio-only variant that the enum does not name. When the room lacks the requested rendition, including the default `LD`, the route records the nearest one it does publish (the higher one on a tie) and logs a warning. If the room publishes none of the named renditions, it raises `VideoQualityUnavailableError`, a `KeyError`, listing what is available. The renditions are listed in `room_info`, so you can print them and pick a `VideoFetchQuality` whose value appears:
 
 ```python
 import asyncio
