@@ -62,6 +62,11 @@ class TikTokSigner:
             )
 
     @property
+    def sign_api_url(self) -> str:
+        """Base URL of the sign server that requests (and any session ID) are sent to"""
+        return self._base_url
+
+    @property
     def sign_api_key(self) -> Optional[str]:
         """API key for signing requests"""
         if isinstance(self._sdk_client, AuthenticatedClient):
@@ -114,7 +119,7 @@ class TikTokSigner:
 
             # Authenticated signature
             if session_id:
-                check_authenticated_session(session_id, tt_target_idc, session_required=False)
+                check_authenticated_session(session_id, tt_target_idc, session_required=False, sign_api_url=self._base_url)
                 body.session_id = session_id
                 body.tt_target_idc = tt_target_idc if tt_target_idc else UNSET
 

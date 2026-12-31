@@ -32,7 +32,7 @@ if __name__ == "__main__":
 | Field | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `tiktok_app_url` | `str` | `https://www.tiktok.com` | Base URL for requests to `www.tiktok.com`: the live page and the API fallback that yield the room ID, the profile page used by `is_user_id`, and the prefix `parse_unique_id` strips from URLs. |
-| `tiktok_sign_url` | `str` | `https://api.eulerstream.com` | Base URL of the signing provider, used when neither `sign_api_base` nor `SIGN_API_URL` is set. Its host is also what `WHITELIST_AUTHENTICATED_SESSION_ID_HOST` must match. See [signing](/configuration/signing/). |
+| `tiktok_sign_url` | `str` | `https://api.eulerstream.com` | Base URL of the signing provider, used when neither `sign_api_base` nor `SIGN_API_URL` is set. In that case its host is also what `WHITELIST_AUTHENTICATED_SESSION_ID_HOST` must match. See [signing](/configuration/signing/). |
 | `tiktok_webcast_url` | `str` | `https://webcast.tiktok.com/webcast` | Base URL for Webcast API requests: live checks, room info, and the gift list. |
 | `web_client_params` | `dict` | Generated | Query parameters added to every HTTP request to TikTok. |
 | `web_client_headers` | `dict` | Generated | Headers sent with every HTTP request to TikTok, including `User-Agent`. |

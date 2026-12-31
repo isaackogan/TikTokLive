@@ -33,7 +33,7 @@ Every provider failure is a `SignAPIError` with a `reason`, the `httpx.Response`
 | `SignAPIError` with `EMPTY_PAYLOAD` | The provider returned an empty body; the error asks whether TikTok is detecting you. Retry later; report with `log_id` if it continues. |
 | `SignAPIError` with `SIGN_NOT_200` | Any other status; the message includes the body. |
 | `SignAPIError` with `EMPTY_COOKIES` | The response carried no `X-Set-TT-Cookie` header. |
-| `AuthenticatedWebSocketConnectionError` | A session would have been sent to a host not allowed by `WHITELIST_AUTHENTICATED_SESSION_ID_HOST`. Nothing was sent. The variable must equal the host part of `WebDefaults.tiktok_sign_url`, `api.eulerstream.com` by default; see [authentication](/configuration/authentication/). |
+| `AuthenticatedWebSocketConnectionError` | A session would have been sent to a host not allowed by `WHITELIST_AUTHENTICATED_SESSION_ID_HOST`. Nothing was sent. The variable must equal the host of the sign server in use, `api.eulerstream.com` by default; see [authentication](/configuration/authentication/). |
 | `PremiumEndpointError`, `UnexpectedSignatureError`, `SignatureMissingTokensError` | Raised by URL signing, which only a custom route with `sign_url=True` uses: the key lacks permission for the endpoint, the request failed, or the response had no usable tokens. See [web client](/advanced/web-client/). |
 
 Signing requests do not go through `web_proxy` or `ws_proxy`; the provider's client follows the environment's proxy variables instead. See [proxies](/configuration/proxies/).
@@ -101,7 +101,6 @@ These describe the checked-in code; recheck them against a newer release.
 - `SuperFanEvent` and `SuperFanJoinEvent` are never emitted; see above.
 - The default `VideoFetchQuality.LD` raises `KeyError` for rooms that publish only other renditions; a room seen while writing these pages offered only `hd` and an audio-only variant.
 - After a `record_for` recording ends on its own, `is_recording` stays `True` and `disconnect()` raises `ProcessLookupError`.
-- `WHITELIST_AUTHENTICATED_SESSION_ID_HOST` is compared with the host in `WebDefaults.tiktok_sign_url`, not with `SIGN_API_URL`. When you point a session-using client at another provider, set the field as well as the variable. See [environment variables](/configuration/environment/).
 - `fetch_gift_list(room_id=None)` accepts a `room_id` that the request does not use; the catalog returned is not room-specific. See [routes](/advanced/routes/).
 
 ## Report a reproducible issue

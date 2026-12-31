@@ -32,3 +32,24 @@ def test_authenticated_session_accepts_the_configured_signing_host(
     monkeypatch.setenv("WHITELIST_AUTHENTICATED_SESSION_ID_HOST", host)
 
     assert check_authenticated_session("session-id", "useast1a", session_required=False) is True
+
+
+def test_authenticated_session_is_checked_against_the_actual_sign_server(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("WHITELIST_AUTHENTICATED_SESSION_ID_HOST", "api.eulerstream.com")
+
+    with pytest.raises(AuthenticatedWebSocketConnectionError, match="third-party.example"):
+        check_authenticated_session(
+            "session-id", "useast1a", session_required=False, sign_api_url="https://third-party.example"
+        )
+
+
+def test_authenticated_session_accepts_a_whitelisted_custom_sign_server(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("WHITELIST_AUTHENTICATED_SESSION_ID_HOST", "sign.example:8443")
+
+    assert check_authenticated_session(
+        "session-id", "useast1a", session_required=False, sign_api_url="https://sign.example:8443/"
+    ) is True
