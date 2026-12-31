@@ -13,7 +13,7 @@ Full documentation, guides, and the complete event reference are at [ttl.docs.is
 ![TikTokLive GitHub forks](https://img.shields.io/github/forks/isaackogan/TikTokLive?style=flat&color=0274b5)
 ![TikTokLive open issues](https://img.shields.io/github/issues/isaackogan/TikTokLive)
 
-> **Note:** This is <strong>not</strong> a production-ready API. It is a reverse engineering project. Use the [WebSocket API](https://www.eulerstream.com/websockets) for production by [Euler Stream](https://www.eulerstream.com/).
+> **Note:** This is <strong>not</strong> a production-ready API. It is a reverse engineering project. Use the [WebSocket API](https://www.eulerstream.com/products/tiktok-websocket-api?utm_source=isaackogan_tiktoklive&utm_medium=referral&utm_campaign=readme_text) for production by [Euler Stream](https://www.eulerstream.com/?utm_source=isaackogan_tiktoklive&utm_medium=referral&utm_campaign=readme_text).
 
 ## What Can You Build With the TikTok LIVE API?
 
@@ -27,7 +27,7 @@ Full documentation, guides, and the complete event reference are at [ttl.docs.is
 ## TikTok LIVE API for Production
 
 <p>
-<a href="https://www.eulerstream.com/">
+<a href="https://www.eulerstream.com/products/tiktok-websocket-api?utm_source=isaackogan_tiktoklive&utm_medium=referral&utm_campaign=readme_banner">
 <strong>Euler Stream</strong> offers a comprehensive TikTok LIVE API, WebSocket Server, CAPTCHA Solutions and much more!
 <br/><br/>
 <img width="100%" alt="Euler Stream TikTok LIVE WebSocket API for production scalability and stability" src="https://www.eulerstream.com/api/advert?l2=WebSocket+API&r=15&b=2&bc=404854&o=0.95"/>
@@ -150,9 +150,9 @@ the [web_defaults.py](https://github.com/isaackogan/TikTokLive/blob/master/examp
 
 | Parameter                   | Type   | Description                                                                                                                                                                   |
 |-----------------------------|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| tiktok_sign_api_key         | `str`  | A [Euler Stream](https://www.eulerstream.com/) API key used to increase rate limits.                                                                                          |
+| tiktok_sign_api_key         | `str`  | A [Euler Stream](https://www.eulerstream.com/?utm_source=isaackogan_tiktoklive&utm_medium=referral&utm_campaign=readme_text) API key used to increase rate limits.                                                                                          |
 | tiktok_app_url              | `str`  | The TikTok app URL (`https://www.tiktok.com`) used to scrape the room.                                                                                                        |
-| tiktok_sign_url             | `str`  | The [signature server](https://www.eulerstream.com/) used to generate tokens to connect to TikTokLive. By default, this is Euler Stream, but you can swap your own with ease. |
+| tiktok_sign_url             | `str`  | The [signature server](https://www.eulerstream.com/?utm_source=isaackogan_tiktoklive&utm_medium=referral&utm_campaign=readme_text) used to generate tokens to connect to TikTokLive. By default, this is Euler Stream, but you can swap your own with ease. |
 | tiktok_webcast_url          | `str`  | The TikTok livestream URL (`https://webcast.tiktok.com`) where livestreams can be accessed from.                                                                              |
 | web_client_params           | `dict` | The URL parameters added on to TikTok requests from the HTTP client.                                                                                                          |
 | web_client_headers          | `dict` | The headers added on to TikTok requests from the HTTP client.                                                                                                                 |
@@ -328,7 +328,7 @@ Install with `pip install TikTokLive`, create a `TikTokLiveClient` with the stre
 
 ### Is the TikTok LIVE API free?
 
-Yes. TikTokLive is free and open source under a modified AGPL license. Signing is handled by a third-party signature server ([Euler Stream](https://www.eulerstream.com/)) with free community rate limits; an API key raises those limits.
+Yes. TikTokLive is free and open source under a modified AGPL license. Signing is handled by a third-party signature server ([Euler Stream](https://www.eulerstream.com/?utm_source=isaackogan_tiktoklive&utm_medium=referral&utm_campaign=readme_text)) with free community rate limits; an API key raises those limits.
 
 ### Can I track TikTok gifts, likes, and viewer counts in real time?
 
