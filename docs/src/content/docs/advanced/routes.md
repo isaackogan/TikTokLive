@@ -72,7 +72,7 @@ When a connection starts, the client tries the HTML route and, on any error othe
 
 `fetch_room_info(room_id=None, unique_id=None) -> Dict[str, Any]` requests `/room/info/` for a room ID, which defaults to the connected room's `params["room_id"]`, or `/room/info_by_user/` for a `unique_id`; passing both raises `InvalidFetchRoomInfoPayload`. It returns the response's `data` dict, raises `AgeRestrictedError` when TikTok withholds it (the data carries `prompts` or has at most one key), and wraps any request failure in `FailedFetchRoomInfoError`. Pass `room_id` or `unique_id` explicitly when the client has not connected.
 
-`fetch_gift_list(room_id=None) -> Dict[str, Any]` requests `/gift/list/` and returns the response's `data` dict, whose `gifts` entry lists the catalog; see the [gifts guide](/guides/gifts/). In this release the request does not use the `room_id` argument, so the catalog is the one TikTok returns for the client's defaults rather than for a particular room. A request failure raises `FailedFetchGiftListError`.
+`fetch_gift_list(room_id=None) -> Dict[str, Any]` requests `/gift/list/` and returns the response's `data` dict, whose `gifts` entry lists the catalog; see the [gifts guide](/guides/gifts/). When `room_id` is given, it is sent with the request and TikTok returns that room's catalog; otherwise the client's base params are used (they hold the connected room's ID once a connection has started). A request failure raises `FailedFetchGiftListError`.
 
 ## Signed WebSocket
 

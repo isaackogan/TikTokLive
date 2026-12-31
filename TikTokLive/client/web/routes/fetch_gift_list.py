@@ -24,14 +24,15 @@ class FetchGifListRoute(ClientRoute):
         """
         Fetch the gift list from TikTok
 
-        :param room_id: The room ID to fetch gifts for
+        :param room_id: The room ID to fetch gifts for. Defaults to the room ID in the client's base params, if any
         :return: Detailed gift information
 
         """
 
         try:
             response: Response = await self._web.get(
-                url=WebDefaults.tiktok_webcast_url + "/gift/list/"
+                url=WebDefaults.tiktok_webcast_url + "/gift/list/",
+                extra_params={"room_id": room_id} if room_id else None
             )
             return response.json()["data"]
         except Exception as ex:
